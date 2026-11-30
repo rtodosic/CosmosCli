@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [versionize](https://github.com/versionize/versionize) for commit guidelines.
 
+<a name="0.12.0"></a>
+## [0.12.0](https://www.github.com/rtodosic/CosmosCli/releases/tag/v0.12.0) (2026-11-30)
+
+### Features
+
+* CosmosClient initialization supports DefaultAzureCredential when Key not specified ([463a917](https://www.github.com/rtodosic/CosmosCli/commit/463a917b0389eba3dc7d3769d84cdec45fdd2d8a))
+
 <a name="0.11.2"></a>
 ## [0.11.2](https://www.github.com/rtodosic/CosmosCli/releases/tag/v0.11.2) (2026-11-23)
 
