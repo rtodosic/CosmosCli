@@ -18,7 +18,7 @@ public static class AccountShowCommand
             try
             {
                 accountParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(accountParams.Endpoint, accountParams.Key);
+                var client = accountParams.CreateCosmosClient();
 
                 var accountInfo = await client.ReadAccountAsync();
                 JObject jsonObject = JObject.FromObject(accountInfo);

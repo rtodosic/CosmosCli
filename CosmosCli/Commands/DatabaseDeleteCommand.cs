@@ -18,7 +18,7 @@ public static class DatabaseDeleteCommand
             try
             {
                 databaseDeleteParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(databaseDeleteParams.Endpoint, databaseDeleteParams.Key);
+                var client = databaseDeleteParams.CreateCosmosClient();
 
                 if (!await client.DatabaseExistsAsync(databaseDeleteParams))
                 {

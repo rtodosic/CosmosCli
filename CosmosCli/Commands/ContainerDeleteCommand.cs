@@ -18,7 +18,7 @@ public static class ContainerDeleteCommand
             try
             {
                 containerDeleteParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(containerDeleteParams.Endpoint, containerDeleteParams.Key);
+                var client = containerDeleteParams.CreateCosmosClient();
 
                 Database db = await client.CreateDatabaseIfNotExistsAsync(containerDeleteParams.Database);
                 if (!await db.ContainerExistsAsync(containerDeleteParams.Container, containerDeleteParams))

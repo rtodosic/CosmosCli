@@ -24,7 +24,7 @@ public static class ContainerSelectItemCommand
             try
             {
                 selectParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(selectParams.Endpoint, selectParams.Key);
+                var client = selectParams.CreateCosmosClient();
                 selectParams.VerboseWriteLine($"Get Database ({selectParams.Database})...");
                 Database database = await client.CreateDatabaseIfNotExistsAsync(selectParams.Database);
 

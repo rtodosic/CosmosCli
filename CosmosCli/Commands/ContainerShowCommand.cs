@@ -18,7 +18,7 @@ public static class ContainerShowCommand
             try
             {
                 containerParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(containerParams.Endpoint, containerParams.Key);
+                var client = containerParams.CreateCosmosClient();
 
                 Database db = client.GetDatabase(containerParams.Database);
 

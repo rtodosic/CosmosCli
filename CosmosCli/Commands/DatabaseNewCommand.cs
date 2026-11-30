@@ -18,7 +18,7 @@ public static class DatabaseNewCommand
             try
             {
                 databaseNewParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(databaseNewParams.Endpoint, databaseNewParams.Key);
+                var client = databaseNewParams.CreateCosmosClient();
 
                 if (await client.DatabaseExistsAsync(databaseNewParams))
                 {

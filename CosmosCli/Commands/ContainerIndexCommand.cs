@@ -20,7 +20,7 @@ public static class ContainerIndexCommand
             try
             {
                 containerIndexParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(containerIndexParams.Endpoint, containerIndexParams.Key);
+                var client = containerIndexParams.CreateCosmosClient();
 
                 Database db = await client.CreateDatabaseIfNotExistsAsync(containerIndexParams.Database);
 

@@ -120,8 +120,10 @@ COSMOSDB_DATABASE
 COSMOSDB_CONTAINER
 ```
 
+For Azure Cosmos DB accounts, the key is optional. When it is omitted, CosmosCli authenticates with `DefaultAzureCredential` using the available Microsoft Entra credentials (for example, Azure CLI sign-in locally or a managed identity in Azure). The identity must have the Cosmos DB data-plane permissions required by the command. The local Cosmos DB Emulator still requires a key.
+
 ## Config File
-You can specify the **endpoint**, **key**, **database** and **container** in a **config.json** file. If environment variables are specified or if you specify them as part of the command, the config values will be ignored. 
+You can specify the **endpoint**, **key**, **database** and **container** in a **config.json** file. If environment variables are specified or if you specify them as part of the command, the config values will be ignored. The **key** can be omitted to use `DefaultAzureCredential` for Azure Cosmos DB accounts.
 
 The **config.json** file can exist in the current directory or globally in your HOME directory inside of a **.cosmos** directory.
 

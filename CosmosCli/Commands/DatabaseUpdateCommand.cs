@@ -17,7 +17,7 @@ public static class DatabaseUpdateCommand
             try
             {
                 databaseUpdateParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(databaseUpdateParams.Endpoint, databaseUpdateParams.Key);
+                var client = databaseUpdateParams.CreateCosmosClient();
 
                 Database db;
 

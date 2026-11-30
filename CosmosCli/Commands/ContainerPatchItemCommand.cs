@@ -24,7 +24,7 @@ public static class ContainerPatchItemCommand
             try
             {
                 patchParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                CosmosClient client = new(patchParams.Endpoint, patchParams.Key);
+                CosmosClient client = patchParams.CreateCosmosClient();
                 patchParams.VerboseWriteLine($"Get Database ({patchParams.Database})...");
                 Database database = await client.CreateDatabaseIfNotExistsAsync(patchParams.Database);
                 patchParams.VerboseWriteLine($"Get Container ({patchParams.Container})...");
