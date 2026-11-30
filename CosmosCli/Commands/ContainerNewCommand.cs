@@ -19,7 +19,7 @@ public static class ContainerNewCommand
             try
             {
                 containerNewParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(containerNewParams.Endpoint, containerNewParams.Key);
+                var client = containerNewParams.CreateCosmosClient();
 
                 Database db = await client.CreateDatabaseIfNotExistsAsync(containerNewParams.Database);
                 if (await db.ContainerExistsAsync(containerNewParams.Container, containerNewParams))

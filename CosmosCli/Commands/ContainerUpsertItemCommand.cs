@@ -26,7 +26,7 @@ public static class ContainerUpsertItemCommand
             try
             {
                 upsertParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                CosmosClient client = new(upsertParams.Endpoint, upsertParams.Key);
+                CosmosClient client = upsertParams.CreateCosmosClient();
                 upsertParams.VerboseWriteLine($"Get Database ({upsertParams.Database})...");
                 Database database = await client.CreateDatabaseIfNotExistsAsync(upsertParams.Database);
                 upsertParams.VerboseWriteLine($"Get Container ({upsertParams.Container})...");

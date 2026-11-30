@@ -22,7 +22,7 @@ public static class ContainerDeleteItemCommand
             try
             {
                 deleteParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                CosmosClient client = new(deleteParams.Endpoint, deleteParams.Key);
+                CosmosClient client = deleteParams.CreateCosmosClient();
                 deleteParams.VerboseWriteLine($"Get Database ({deleteParams.Database})...");
                 Database database = await client.CreateDatabaseIfNotExistsAsync(deleteParams.Database);
                 deleteParams.VerboseWriteLine($"Get Container ({deleteParams.Container})...");

@@ -7,6 +7,11 @@ class ValidateKeyAttribute : ValidationAttribute
 {
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
     {
+        if (value is null || value is string key && string.IsNullOrWhiteSpace(key))
+        {
+            return ValidationResult.Success;
+        }
+
         var base64Pattern = @"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$";
         var regex = new Regex(base64Pattern);
 

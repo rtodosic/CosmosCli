@@ -1,5 +1,7 @@
-﻿using Cocona;
+﻿using Azure.Identity;
+using Cocona;
 using CosmosCli.Validations;
+using Microsoft.Azure.Cosmos;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -12,7 +14,7 @@ public class AccountParameters : ICommandParameterSet
     [HasDefaultValue]
     public string? Endpoint { get; set; }
 
-    [Option('k', Description = "The primary or secondary key used to connect to the Cosmos DB service.")]
+    [Option('k', Description = "(optional) primary or secondary key; when omitted, use DefaultAzureCredential.")]
     [HasDefaultValue]
     [ValidateKey]
     [JsonIgnore]
@@ -43,30 +45,40 @@ public class AccountParameters : ICommandParameterSet
             throw new CommandExitedException($"{nameof(Endpoint)} is required", -10);
         }
 
-        if (string.IsNullOrWhiteSpace(Key))
-        {
-            throw new CommandExitedException($"{nameof(Key)} is required", -10);
-        }
-
         if (!Uri.TryCreate(Endpoint, UriKind.Absolute, out Uri? endpointUri) ||
             (endpointUri.Scheme != Uri.UriSchemeHttp && endpointUri.Scheme != Uri.UriSchemeHttps))
         {
             throw new CommandExitedException($"{nameof(Endpoint)} is not a valid HTTP or HTTPS URI: '{Endpoint}'", -10);
         }
 
-        if (Key.Any(char.IsWhiteSpace))
+        if (!string.IsNullOrWhiteSpace(Key) && Key.Any(char.IsWhiteSpace))
         {
             throw new CommandExitedException($"{nameof(Key)} is not valid Base64", -10);
         }
 
-        try
+        if (!string.IsNullOrWhiteSpace(Key))
         {
-            _ = Convert.FromBase64String(Key);
+            try
+            {
+                _ = Convert.FromBase64String(Key);
+            }
+            catch (FormatException)
+            {
+                throw new CommandExitedException($"{nameof(Key)} is not valid Base64", -10);
+            }
         }
-        catch (FormatException)
+    }
+
+    public CosmosClient CreateCosmosClient()
+    {
+        if (string.IsNullOrWhiteSpace(Endpoint))
         {
-            throw new CommandExitedException($"{nameof(Key)} is not valid Base64", -10);
+            throw new InvalidOperationException($"{nameof(Endpoint)} is required to create a CosmosClient.");
         }
+
+        return string.IsNullOrWhiteSpace(Key)
+            ? new CosmosClient(accountEndpoint: Endpoint, tokenCredential: new DefaultAzureCredential())
+            : new CosmosClient(Endpoint, Key);
     }
 
     public virtual void LoadParams()

@@ -18,7 +18,7 @@ public static class DatabaseShowCommand
             try
             {
                 databaseParams.VerboseWriteLine("Connecting to the Cosmos DB...");
-                var client = new CosmosClient(databaseParams.Endpoint, databaseParams.Key);
+                var client = databaseParams.CreateCosmosClient();
 
                 Database db = client.GetDatabase(databaseParams.Database);
                 DatabaseProperties databaseInfo = await db.ReadAsync();
