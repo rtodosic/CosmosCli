@@ -57,7 +57,7 @@ If a change affects command syntax, option names, output shape, config keys, or 
 ## Commit messages and versioning
 
 - Use Conventional Commits for all commit messages, in the format `type(scope): subject` (scope is optional), for example `feat(container): support item patching` or `docs: clarify config precedence`.
-- Use a meaningful type from the repository's commit linter: `build`, `feat`, `ci`, `chore`, `docs`, `fix`, `perf`, `refactor`, `revert`, `style`, or `test`.
+- Use a meaningful type from the repository's commit linter: `build`, `feat`, `ci`, `chore`, `docs`, `fix`, `perf`, `refactor`, `revert`, `style`, or `test`. If the change affects just readme or documentation, you can use the `docs` type. If the change affect just github actions yml files, you can use the `ci` type. If the change undo changes, you can use the `revert` type. If the change is a minor fix, you can use the `fix` type. If the changes seem to be large feature changes, you can use the `feat` type.
 - Mark breaking changes with `!` before the colon, such as `feat!: change config file lookup`.
 - Keep the first line within the repository linter's 90-character limit. The Husky commit hook validates the message.
 - Conventional Commit types help release and changelog tooling determine the impact of changes. This repository also provides a separate version-update task; do not assume a commit automatically updates the version or generates documentation.
